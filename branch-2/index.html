@@ -7,7 +7,8 @@
 .count-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;text-align:left}
 .count-fields label{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:700}
 .count-fields input{width:100%;min-width:0;text-align:left;font-size:16px}
-.count-fields label:last-child{grid-column:1/-1}
+.receiving-fields{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0;margin:0;padding:0;border:0}
+.receiving-fields legend{padding:0;margin-bottom:4px;font-size:13px;font-weight:700}
 .productbox .qtyrow{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style></head><body>
 <header class="top"><b id="topTitle">📦 ตรวจนับสต็อก</b><div class="lang"><button id="thBtn">TH</button><button id="zhBtn">中文</button></div><span id="branch">—</span></header>
@@ -22,7 +23,11 @@
 <div class="count-fields">
   <label><span id="boxLabel">จำนวนกล่อง</span><input id="boxCount" type="number" inputmode="numeric" min="0" max="2147483647" step="1" autocomplete="off"></label>
   <label><span id="pieceLabel">จำนวนชิ้นรวม</span><input id="qty" type="text" inputmode="decimal" autocomplete="off"></label>
-  <label><span id="receivedLabel">วันที่ของเข้า</span><input id="receivedDate" type="date"></label>
+  <fieldset class="receiving-fields">
+    <legend id="receivedLabel">วันที่ของเข้า</legend>
+    <label><span id="receivedDayLabel">วัน</span><input id="receivedDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" autocomplete="off"></label>
+    <label><span id="receivedMonthLabel">เดือน</span><input id="receivedMonth" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="MM" autocomplete="off"></label>
+  </fieldset>
 </div>
 <div class="qtyrow"><button id="save" class="okbtn">ตกลง</button><button id="zeroQty" class="secondary">ยืนยัน 0</button><button id="cancelItem" class="secondary cancelbtn">ยกเลิก</button></div><div class="actions" style="margin-top:6px"><button id="minusQty" class="secondary">− ลดจำนวน</button></div><div id="adjustHint" class="hint" style="margin-top:6px">พิมพ์ -5 ได้ หรือใส่ 5 แล้วกด “− ลดจำนวน”</div></div>
 </section><section id="recheckPanel" class="card hide"><div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center"><b id="recheckTitle" style="flex:1">รายการรีเช็ค</b><button id="recheckClose" class="secondary">กลับหน้าตรวจนับ</button></div><div id="recheckHint" class="hint" style="margin:6px 0">แสดงรายการที่ยังไม่ถูกนับในจุดนี้</div><div style="display:flex;gap:7px;flex-wrap:wrap"><select id="recheckCategory" style="flex:1;min-width:150px"><option value="">ทุกหมวดสินค้า</option></select><input id="recheckSearch" placeholder="ค้นหารหัส / ชื่อสินค้า" style="flex:2;min-width:180px"></div><div id="recheckCount" class="hint" style="margin:7px 0"></div><div id="recheckList" style="max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #dbe3ef;border-radius:10px;background:#fff"></div></section>
@@ -36,8 +41,8 @@ var token=getParam("s"),session=null,lastEvent=null,lastSaved=null,operator="",s
 function $(id){return document.getElementById(id)}
 var lang=localStorage.getItem("sc_branch2_lang")||"th";
 var TX={
-th:{top:"📦 ตรวจนับสต็อก",login:"เริ่มตรวจนับ",worker:"ชื่อผู้ตรวจนับ",start:"เริ่มตรวจนับ",change:"เปลี่ยน",scan:"สแกน",manual:"พิมพ์รหัส",manualph:"พิมพ์ Barcode / รหัสสินค้า",ok:"ตกลง",qty:"จำนวนชิ้นรวม",boxes:"จำนวนกล่อง",received:"วันที่ของเข้า",badboxes:"กรอกจำนวนกล่องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป",baddate:"กรุณาตรวจสอบวันที่ของเข้า",latest:"ล่าสุด",undo:"↶ ย้อน",camera:"📷 กล้อง",gun:"▥ เครื่องยิง",opening:"กำลังเปิดกล้อง…",aim:"เล็งบาร์โค้ดให้อยู่ในกรอบ",camfail:"เปิดกล้องไม่ได้ • ใช้พิมพ์รหัสแทน",camask:"กำลังขออนุญาตใช้กล้อง…",camdenied:"ไม่ได้รับอนุญาตใช้กล้อง • ตรวจสอบสิทธิ์กล้องของ Safari",searching:"กำลังค้นหา…",notfound:"ไม่พบสินค้า",notfoundclose:"ปิด / สแกนใหม่",found:"พบสินค้าแล้ว • ใส่จำนวน",searchfail:"ค้นหาไม่สำเร็จ",needname:"ใส่ชื่อผู้ตรวจนับก่อน",areatitle:"เลือกจุดนับสต็อก",needarea:"เลือกจุดนับสต็อกก่อน",nolink:"ลิงก์นี้ยังไม่ได้ผูกกับรอบตรวจนับ",noround:"ไม่พบรอบตรวจนับ",closed:"ปิดรอบแล้ว",saved:"บันทึก",savefail:"บันทึกไม่สำเร็จ",cancelitem:"ยกเลิก",adjusthint:"พิมพ์ -5 ได้ หรือใส่ 5 แล้วกด “− ลดจำนวน”",minusqty:"− ลดจำนวน",zeroqty:"ยืนยัน 0",zeroconfirm:"ยืนยันว่าจุดนี้ตรวจแล้วและไม่มีสินค้า (0 ชิ้น)?",negfail:"ยอดรวมหลังปรับห้ามติดลบ",searchhint:"พิมพ์บางส่วนของรหัสหรือชื่อสินค้า แล้วเลือกจากรายการ",searchinglist:"กำลังค้นหา...",noresult:"ไม่พบรายการที่ตรง",systemstock:"Stock ระบบ",recheck:"📋 รายการรีเช็ค",rechecktitle:"รายการรีเช็ค",recheckclose:"กลับหน้าตรวจนับ",recheckhint:"แสดงรายการที่ยังไม่ถูกนับในจุดนี้",allcat:"ทุกหมวดสินค้า",rechecksearch:"ค้นหารหัส / ชื่อสินค้า",remaining:"รายการที่ยังไม่ถูกนับ"},
-zh:{top:"📦 库存盘点",login:"开始盘点",worker:"盘点人员姓名",start:"开始盘点",change:"更换",scan:"扫描",manual:"手动输入",manualph:"输入条码 / 商品编码",ok:"确认",qty:"总件数",boxes:"箱数",received:"入库日期",badboxes:"请输入大于或等于 0 的整数箱数",baddate:"请检查入库日期",latest:"最近记录",undo:"↶ 撤销",camera:"📷 相机",gun:"▥ 扫码枪",opening:"正在打开相机…",aim:"请将条码对准扫描框",camfail:"无法打开相机 • 请手动输入",camask:"正在请求相机权限…",camdenied:"相机权限未开启 • 请检查 Safari 相机权限",searching:"正在查找…",notfound:"未找到商品",notfoundclose:"关闭 / 重新扫描",found:"已找到商品 • 请输入数量",searchfail:"查找失败",needname:"请先输入盘点人员姓名",areatitle:"选择盘点区域",needarea:"请先选择盘点区域",nolink:"此链接尚未绑定盘点任务",noround:"未找到盘点任务",closed:"已关闭",saved:"已保存",savefail:"保存失败",cancelitem:"取消",adjusthint:"可直接输入 -5，或输入 5 后点击“− 减少数量”",minusqty:"− 减少数量",zeroqty:"确认 0",zeroconfirm:"确认当前区域已检查且库存为 0？",negfail:"调整后的总数不能小于 0",searchhint:"输入部分商品编码或名称，然后从列表中选择",searchinglist:"正在搜索...",noresult:"没有匹配商品",systemstock:"系统库存",recheck:"📋 复查列表",rechecktitle:"复查列表",recheckclose:"返回盘点",recheckhint:"显示当前区域尚未盘点的商品",allcat:"全部分类",rechecksearch:"搜索编码 / 商品名称",remaining:"尚未盘点"}
+th:{top:"📦 ตรวจนับสต็อก",login:"เริ่มตรวจนับ",worker:"ชื่อผู้ตรวจนับ",start:"เริ่มตรวจนับ",change:"เปลี่ยน",scan:"สแกน",manual:"พิมพ์รหัส",manualph:"พิมพ์ Barcode / รหัสสินค้า",ok:"ตกลง",qty:"จำนวนชิ้นรวม",boxes:"จำนวนกล่อง",received:"วันที่ของเข้า",receivedday:"วัน",receivedmonth:"เดือน",badboxes:"กรอกจำนวนกล่องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป",baddate:"กรอกวันและเดือนของเข้าให้ถูกต้อง หรือเว้นว่างทั้งสองช่อง",latest:"ล่าสุด",undo:"↶ ย้อน",camera:"📷 กล้อง",gun:"▥ เครื่องยิง",opening:"กำลังเปิดกล้อง…",aim:"เล็งบาร์โค้ดให้อยู่ในกรอบ",camfail:"เปิดกล้องไม่ได้ • ใช้พิมพ์รหัสแทน",camask:"กำลังขออนุญาตใช้กล้อง…",camdenied:"ไม่ได้รับอนุญาตใช้กล้อง • ตรวจสอบสิทธิ์กล้องของ Safari",searching:"กำลังค้นหา…",notfound:"ไม่พบสินค้า",notfoundclose:"ปิด / สแกนใหม่",found:"พบสินค้าแล้ว • ใส่จำนวน",searchfail:"ค้นหาไม่สำเร็จ",needname:"ใส่ชื่อผู้ตรวจนับก่อน",areatitle:"เลือกจุดนับสต็อก",needarea:"เลือกจุดนับสต็อกก่อน",nolink:"ลิงก์นี้ยังไม่ได้ผูกกับรอบตรวจนับ",noround:"ไม่พบรอบตรวจนับ",closed:"ปิดรอบแล้ว",saved:"บันทึก",savefail:"บันทึกไม่สำเร็จ",cancelitem:"ยกเลิก",adjusthint:"พิมพ์ -5 ได้ หรือใส่ 5 แล้วกด “− ลดจำนวน”",minusqty:"− ลดจำนวน",zeroqty:"ยืนยัน 0",zeroconfirm:"ยืนยันว่าจุดนี้ตรวจแล้วและไม่มีสินค้า (0 ชิ้น)?",negfail:"ยอดรวมหลังปรับห้ามติดลบ",searchhint:"พิมพ์บางส่วนของรหัสหรือชื่อสินค้า แล้วเลือกจากรายการ",searchinglist:"กำลังค้นหา...",noresult:"ไม่พบรายการที่ตรง",systemstock:"Stock ระบบ",recheck:"📋 รายการรีเช็ค",rechecktitle:"รายการรีเช็ค",recheckclose:"กลับหน้าตรวจนับ",recheckhint:"แสดงรายการที่ยังไม่ถูกนับในจุดนี้",allcat:"ทุกหมวดสินค้า",rechecksearch:"ค้นหารหัส / ชื่อสินค้า",remaining:"รายการที่ยังไม่ถูกนับ"},
+zh:{top:"📦 库存盘点",login:"开始盘点",worker:"盘点人员姓名",start:"开始盘点",change:"更换",scan:"扫描",manual:"手动输入",manualph:"输入条码 / 商品编码",ok:"确认",qty:"总件数",boxes:"箱数",received:"入库日期",receivedday:"日",receivedmonth:"月",badboxes:"请输入大于或等于 0 的整数箱数",baddate:"请输入正确的入库日和月，或将两项留空",latest:"最近记录",undo:"↶ 撤销",camera:"📷 相机",gun:"▥ 扫码枪",opening:"正在打开相机…",aim:"请将条码对准扫描框",camfail:"无法打开相机 • 请手动输入",camask:"正在请求相机权限…",camdenied:"相机权限未开启 • 请检查 Safari 相机权限",searching:"正在查找…",notfound:"未找到商品",notfoundclose:"关闭 / 重新扫描",found:"已找到商品 • 请输入数量",searchfail:"查找失败",needname:"请先输入盘点人员姓名",areatitle:"选择盘点区域",needarea:"请先选择盘点区域",nolink:"此链接尚未绑定盘点任务",noround:"未找到盘点任务",closed:"已关闭",saved:"已保存",savefail:"保存失败",cancelitem:"取消",adjusthint:"可直接输入 -5，或输入 5 后点击“− 减少数量”",minusqty:"− 减少数量",zeroqty:"确认 0",zeroconfirm:"确认当前区域已检查且库存为 0？",negfail:"调整后的总数不能小于 0",searchhint:"输入部分商品编码或名称，然后从列表中选择",searchinglist:"正在搜索...",noresult:"没有匹配商品",systemstock:"系统库存",recheck:"📋 复查列表",rechecktitle:"复查列表",recheckclose:"返回盘点",recheckhint:"显示当前区域尚未盘点的商品",allcat:"全部分类",rechecksearch:"搜索编码 / 商品名称",remaining:"尚未盘点"}
 };
 function t(k){return TX[lang][k]||k}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]})}
@@ -60,7 +65,7 @@ function applyLang(){
   $("topTitle").innerHTML=t("top");$("loginTitle").innerHTML=t("login");$("worker").placeholder=t("worker");$("areaLabel").innerHTML=t("areatitle");
   $("start").innerHTML=t("start");$("change").innerHTML=t("change");$("scanBtn").innerHTML=t("scan");
   $("manualBtn").innerHTML=t("manual");$("code").placeholder=t("manualph");$("manualGo").innerHTML=t("ok");
-  $("boxLabel").textContent=t("boxes");$("pieceLabel").textContent=t("qty");$("receivedLabel").textContent=t("received");$("adjustHint").innerHTML=t("adjusthint");$("minusQty").innerHTML=t("minusqty");$("zeroQty").innerHTML=t("zeroqty");$("save").innerHTML=t("ok");$("cancelItem").innerHTML=t("cancelitem");$("notFoundTitle").innerHTML=t("notfound");$("notFoundClose").innerHTML=t("notfoundclose");$("latestLabel").innerHTML=t("latest");$("undo").innerHTML=t("undo");
+  $("boxLabel").textContent=t("boxes");$("pieceLabel").textContent=t("qty");$("receivedLabel").textContent=t("received");$("receivedDayLabel").textContent=t("receivedday");$("receivedMonthLabel").textContent=t("receivedmonth");$("adjustHint").innerHTML=t("adjusthint");$("minusQty").innerHTML=t("minusqty");$("zeroQty").innerHTML=t("zeroqty");$("save").innerHTML=t("ok");$("cancelItem").innerHTML=t("cancelitem");$("notFoundTitle").innerHTML=t("notfound");$("notFoundClose").innerHTML=t("notfoundclose");$("latestLabel").innerHTML=t("latest");$("undo").innerHTML=t("undo");
   $("cameraMode").innerHTML=t("camera");$("gunMode").innerHTML=t("gun");$("recheckMode").innerHTML=t("recheck");$("recheckTitle").innerHTML=t("rechecktitle");$("recheckClose").innerHTML=t("recheckclose");$("recheckHint").innerHTML=t("recheckhint");$("recheckSearch").placeholder=t("rechecksearch");if($("recheckCategory").options.length)$("recheckCategory").options[0].text=t("allcat");
   $("thBtn").className=lang==="th"?"on":"";$("zhBtn").className=lang==="zh"?"on":"";
 }
@@ -194,7 +199,8 @@ function setMode(m){
 function resetCountFields(){
   $("boxCount").value="";
   $("qty").value="";
-  $("receivedDate").value="";
+  $("receivedDay").value="";
+  $("receivedMonth").value="";
 }
 function resumeScan(){selected=null;busy=false;$("productBox").className="productbox hide";document.querySelector(".workarea").className="workarea";resetCountFields();$("camlabel").innerHTML=t("aim");ensureCamera()}function hideSuggest(){$("searchSuggest").className="hide";$("searchSuggest").innerHTML=""}
 function pickSuggest(code){hideSuggest();$("code").value="";busy=false;lookup(code)}
@@ -240,7 +246,8 @@ function lookup(code,previousCount){
     if(previousCount){
       $("boxCount").value=previousCount.boxes??"";
       $("qty").value=previousCount.qty;
-      $("receivedDate").value=previousCount.receivedDate??"";
+      $("receivedDay").value=previousCount.receivedDay??"";
+      $("receivedMonth").value=previousCount.receivedMonth??"";
     }
     $("productBox").className="productbox";document.querySelector(".workarea").className="workarea item-open";$("camlabel").innerHTML=t("found");setTimeout(function(){$(previousCount?"qty":"boxCount").focus()},30);
   },function(){busy=false;$("camlabel").innerHTML=t("searchfail");if(mode==="gun")$("code").focus()});
@@ -257,11 +264,19 @@ function save(){
 }
 function saveCount(qty){
   if(!selected||saving)return;
-  var boxInput=$("boxCount"),dateInput=$("receivedDate");
+  var boxInput=$("boxCount"),dayInput=$("receivedDay"),monthInput=$("receivedMonth");
   if(!boxInput.validity.valid){alert(t("badboxes"));boxInput.focus();return}
-  if(!dateInput.validity.valid){alert(t("baddate"));dateInput.focus();return}
   var boxes=boxInput.value===""?null:Number(boxInput.value);
-  var receivedDate=dateInput.value||null;
+  var receivedDay=dayInput.value===""?null:Number(dayInput.value);
+  var receivedMonth=monthInput.value===""?null:Number(monthInput.value);
+  var daysInMonth=[31,29,31,30,31,30,31,31,30,31,30,31];
+  if(!dayInput.validity.valid||!monthInput.validity.valid||
+    (receivedDay===null)!==(receivedMonth===null)||
+    (receivedDay!==null&&receivedDay>daysInMonth[receivedMonth-1])){
+    alert(t("baddate"));
+    (!monthInput.validity.valid||receivedMonth===null?monthInput:dayInput).focus();
+    return;
+  }
   var item=selected,sign=qty>0?"+":"";
   saving=true;
   ["save","zeroQty","cancelItem","minusQty"].forEach(function(id){$(id).disabled=true});
@@ -269,14 +284,14 @@ function saveCount(qty){
     saving=false;
     ["save","zeroQty","cancelItem","minusQty"].forEach(function(id){$(id).disabled=false});
   }
-  rpc("sc_branch2_count_with_receiving",{
+  rpc("sc_branch2_count_with_receiving_day_month",{
     p_token:token,p_code:item.code,p_operator:operator,p_area:$("area").value,
-    p_qty:qty,p_box_count:boxes,p_received_date:receivedDate
+    p_qty:qty,p_box_count:boxes,p_received_day:receivedDay,p_received_month:receivedMonth
   },function(x){
     finish();
     if(!x.found){busy=false;alert(t("notfound"));return}
     lastEvent=x.event_id;
-    lastSaved={code:x.code,qty:qty,boxes:boxes,receivedDate:receivedDate};
+    lastSaved={code:x.code,qty:qty,boxes:boxes,receivedDay:receivedDay,receivedMonth:receivedMonth};
     $("latest").innerHTML="<b>"+esc(x.code)+"</b> "+sign+qty+" → "+x.counted_total;
     $("camlabel").innerHTML="✓ "+t("saved")+" "+sign+qty;
     $("productBox").className="productbox hide";
