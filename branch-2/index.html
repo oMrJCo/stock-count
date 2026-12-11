@@ -4,8 +4,10 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f6fa;color:#14213d}.top{height:44px;background:#102f5f;color:#fff;padding:8px 12px;display:flex;align-items:center;justify-content:space-between}.screen{height:calc(100svh - 44px);max-width:520px;margin:auto;padding:7px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;overflow:hidden}.card{background:#fff;border:1px solid #d9e2ef;border-radius:13px;padding:9px}.login{display:block;height:auto;margin:16px auto;max-width:480px}.login>*{width:100%;margin:5px 0}.hide{display:none!important}input,select,button{font:inherit;font-size:16px;border-radius:10px;border:1px solid #cbd7e6;padding:11px}button{border:0;background:#1769df;color:#fff;font-weight:800}.secondary{background:#edf3fa;color:#18375f}.bad{color:#c93434}.muted{color:#6d7b91}.status{font-size:12px}.last{display:flex;align-items:center;justify-content:space-between}.workarea{display:flex;flex-direction:column;min-height:0;gap:7px}.workarea.item-open .camera{flex:0 0 185px;min-height:185px}.workarea.item-open #cameraActions{display:none!important}.camera{position:relative;flex:1;min-height:180px;background:#07101d;border-radius:12px;overflow:hidden}.camera #reader{width:100%;height:100%}.camera video{width:100%!important;height:100%!important;object-fit:cover}.scanline{pointer-events:none;position:absolute;inset:17% 8%;border:2px solid #fff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.16)}.camlabel{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.62);color:#fff;border-radius:20px;padding:6px 12px;font-size:13px;white-space:nowrap}.actions{display:flex;gap:7px}.actions button{flex:1}.manual{display:flex;gap:7px}.manual input{min-width:0;flex:1}.productbox{background:#fff;border:1px solid #d9e2ef;border-radius:12px;padding:10px;text-align:center}.notfoundbox{background:#fff3f3;border:1px solid #efb7b7;border-radius:12px;padding:12px;text-align:center}.notfoundbox b{display:block;font-size:20px;color:#b42318;margin-bottom:4px}.notfoundbox button{width:100%;margin-top:8px}.code{font-size:14px;color:#6d7b91}.name{font-size:20px;font-weight:900;line-height:1.2;margin:4px 0 8px}.qtyrow{display:grid;grid-template-columns:105px 1fr 1fr;gap:8px;align-items:stretch}.qty{width:100%;text-align:center;font-size:28px;font-weight:900}.okbtn{font-size:20px}.cancelbtn{width:100%;margin:0;font-size:16px}.hint{font-size:13px;color:#6d7b91}.success{font-weight:800;color:#15864b}.lang{display:flex;gap:4px;margin-left:auto;margin-right:8px}.lang button{padding:5px 8px;font-size:12px;background:#fff;color:#102f5f}.lang button.on{background:#ffd84d;color:#10213c}#searchSuggest{max-height:46svh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}#searchSuggest button{min-height:64px}.areaLabel{font-size:13px;font-weight:800;margin-top:8px}.areaBtns{display:flex;gap:7px;flex-wrap:wrap}.areaBtns button{flex:1;min-width:110px}.areaBtns button.on{background:#102f5f;color:#fff}
 
 .workarea.item-open{overflow-y:auto}
-.count-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;text-align:left}
+.count-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0;text-align:left}
 .count-fields label{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:700}
+.count-fields > label{align-content:end}
+.count-fields input[readonly]{background:#edf3fa;font-weight:700}
 .count-fields input{width:100%;min-width:0;text-align:left;font-size:16px}
 .receiving-fields{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0;margin:0;padding:0;border:0}
 .receiving-fields legend{padding:0;margin-bottom:4px;font-size:13px;font-weight:700}
@@ -22,7 +24,8 @@
 <div id="notFoundBox" class="notfoundbox hide"><b id="notFoundTitle">ไม่พบสินค้า</b><div id="notFoundCode" class="code"></div><button id="notFoundClose" class="secondary">ปิด / สแกนใหม่</button></div><div id="productBox" class="productbox hide"><div id="selectedCode" class="code"></div><div id="selectedName" class="name"></div><div id="selectedStock" class="hint hide" style="margin:4px 0 8px"></div>
 <div class="count-fields">
   <label><span id="boxLabel">จำนวนกล่อง</span><input id="boxCount" type="number" inputmode="numeric" min="0" max="2147483647" step="1" autocomplete="off"></label>
-  <label><span id="pieceLabel">จำนวนชิ้นรวม</span><input id="qty" type="text" inputmode="decimal" autocomplete="off"></label>
+  <label><span id="perBoxLabel">จำนวนต่อกล่อง</span><input id="qtyPerBox" type="number" inputmode="numeric" min="0" max="2147483647" step="1" autocomplete="off"></label>
+  <label><span id="pieceLabel">จำนวนรวม</span><input id="qty" type="text" inputmode="decimal" autocomplete="off"></label>
   <fieldset class="receiving-fields">
     <legend id="receivedLabel">วันที่ของเข้า</legend>
     <label><span id="receivedDayLabel">วัน</span><input id="receivedDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="DD" autocomplete="off"></label>
@@ -41,8 +44,8 @@ var token=getParam("s"),session=null,lastEvent=null,lastSaved=null,operator="",s
 function $(id){return document.getElementById(id)}
 var lang=localStorage.getItem("sc_branch2_lang")||"th";
 var TX={
-th:{top:"📦 ตรวจนับสต็อก",login:"เริ่มตรวจนับ",worker:"ชื่อผู้ตรวจนับ",start:"เริ่มตรวจนับ",change:"เปลี่ยน",scan:"สแกน",manual:"พิมพ์รหัส",manualph:"พิมพ์ Barcode / รหัสสินค้า",ok:"ตกลง",qty:"จำนวนชิ้นรวม",boxes:"จำนวนกล่อง",received:"วันที่ของเข้า",receivedday:"วัน",receivedmonth:"เดือน",badboxes:"กรอกจำนวนกล่องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป",baddate:"กรอกวันและเดือนของเข้าให้ถูกต้อง หรือเว้นว่างทั้งสองช่อง",latest:"ล่าสุด",undo:"↶ ย้อน",camera:"📷 กล้อง",gun:"▥ เครื่องยิง",opening:"กำลังเปิดกล้อง…",aim:"เล็งบาร์โค้ดให้อยู่ในกรอบ",camfail:"เปิดกล้องไม่ได้ • ใช้พิมพ์รหัสแทน",camask:"กำลังขออนุญาตใช้กล้อง…",camdenied:"ไม่ได้รับอนุญาตใช้กล้อง • ตรวจสอบสิทธิ์กล้องของ Safari",searching:"กำลังค้นหา…",notfound:"ไม่พบสินค้า",notfoundclose:"ปิด / สแกนใหม่",found:"พบสินค้าแล้ว • ใส่จำนวน",searchfail:"ค้นหาไม่สำเร็จ",needname:"ใส่ชื่อผู้ตรวจนับก่อน",areatitle:"เลือกจุดนับสต็อก",needarea:"เลือกจุดนับสต็อกก่อน",nolink:"ลิงก์นี้ยังไม่ได้ผูกกับรอบตรวจนับ",noround:"ไม่พบรอบตรวจนับ",closed:"ปิดรอบแล้ว",saved:"บันทึก",savefail:"บันทึกไม่สำเร็จ",cancelitem:"ยกเลิก",adjusthint:"พิมพ์ -5 ได้ หรือใส่ 5 แล้วกด “− ลดจำนวน”",minusqty:"− ลดจำนวน",zeroqty:"ยืนยัน 0",zeroconfirm:"ยืนยันว่าจุดนี้ตรวจแล้วและไม่มีสินค้า (0 ชิ้น)?",negfail:"ยอดรวมหลังปรับห้ามติดลบ",searchhint:"พิมพ์บางส่วนของรหัสหรือชื่อสินค้า แล้วเลือกจากรายการ",searchinglist:"กำลังค้นหา...",noresult:"ไม่พบรายการที่ตรง",systemstock:"Stock ระบบ",recheck:"📋 รายการรีเช็ค",rechecktitle:"รายการรีเช็ค",recheckclose:"กลับหน้าตรวจนับ",recheckhint:"แสดงรายการที่ยังไม่ถูกนับในจุดนี้",allcat:"ทุกหมวดสินค้า",rechecksearch:"ค้นหารหัส / ชื่อสินค้า",remaining:"รายการที่ยังไม่ถูกนับ"},
-zh:{top:"📦 库存盘点",login:"开始盘点",worker:"盘点人员姓名",start:"开始盘点",change:"更换",scan:"扫描",manual:"手动输入",manualph:"输入条码 / 商品编码",ok:"确认",qty:"总件数",boxes:"箱数",received:"入库日期",receivedday:"日",receivedmonth:"月",badboxes:"请输入大于或等于 0 的整数箱数",baddate:"请输入正确的入库日和月，或将两项留空",latest:"最近记录",undo:"↶ 撤销",camera:"📷 相机",gun:"▥ 扫码枪",opening:"正在打开相机…",aim:"请将条码对准扫描框",camfail:"无法打开相机 • 请手动输入",camask:"正在请求相机权限…",camdenied:"相机权限未开启 • 请检查 Safari 相机权限",searching:"正在查找…",notfound:"未找到商品",notfoundclose:"关闭 / 重新扫描",found:"已找到商品 • 请输入数量",searchfail:"查找失败",needname:"请先输入盘点人员姓名",areatitle:"选择盘点区域",needarea:"请先选择盘点区域",nolink:"此链接尚未绑定盘点任务",noround:"未找到盘点任务",closed:"已关闭",saved:"已保存",savefail:"保存失败",cancelitem:"取消",adjusthint:"可直接输入 -5，或输入 5 后点击“− 减少数量”",minusqty:"− 减少数量",zeroqty:"确认 0",zeroconfirm:"确认当前区域已检查且库存为 0？",negfail:"调整后的总数不能小于 0",searchhint:"输入部分商品编码或名称，然后从列表中选择",searchinglist:"正在搜索...",noresult:"没有匹配商品",systemstock:"系统库存",recheck:"📋 复查列表",rechecktitle:"复查列表",recheckclose:"返回盘点",recheckhint:"显示当前区域尚未盘点的商品",allcat:"全部分类",rechecksearch:"搜索编码 / 商品名称",remaining:"尚未盘点"}
+th:{top:"📦 ตรวจนับสต็อก",login:"เริ่มตรวจนับ",worker:"ชื่อผู้ตรวจนับ",start:"เริ่มตรวจนับ",change:"เปลี่ยน",scan:"สแกน",manual:"พิมพ์รหัส",manualph:"พิมพ์ Barcode / รหัสสินค้า",ok:"ตกลง",qty:"จำนวนรวม",boxes:"จำนวนกล่อง",perbox:"จำนวนต่อกล่อง",badperbox:"กรอกจำนวนต่อกล่องเป็นจำนวนเต็ม และระบุจำนวนกล่องเพื่อคำนวณยอดรวม",boxmismatch:"จำนวนรวมต้องตรงกับจำนวนกล่องคูณจำนวนต่อกล่อง",received:"วันที่ของเข้า",receivedday:"วัน",receivedmonth:"เดือน",badboxes:"กรอกจำนวนกล่องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป",baddate:"กรอกวันและเดือนของเข้าให้ถูกต้อง หรือเว้นว่างทั้งสองช่อง",latest:"ล่าสุด",undo:"↶ ย้อน",camera:"📷 กล้อง",gun:"▥ เครื่องยิง",opening:"กำลังเปิดกล้อง…",aim:"เล็งบาร์โค้ดให้อยู่ในกรอบ",camfail:"เปิดกล้องไม่ได้ • ใช้พิมพ์รหัสแทน",camask:"กำลังขออนุญาตใช้กล้อง…",camdenied:"ไม่ได้รับอนุญาตใช้กล้อง • ตรวจสอบสิทธิ์กล้องของ Safari",searching:"กำลังค้นหา…",notfound:"ไม่พบสินค้า",notfoundclose:"ปิด / สแกนใหม่",found:"พบสินค้าแล้ว • ใส่จำนวน",searchfail:"ค้นหาไม่สำเร็จ",needname:"ใส่ชื่อผู้ตรวจนับก่อน",areatitle:"เลือกจุดนับสต็อก",needarea:"เลือกจุดนับสต็อกก่อน",nolink:"ลิงก์นี้ยังไม่ได้ผูกกับรอบตรวจนับ",noround:"ไม่พบรอบตรวจนับ",closed:"ปิดรอบแล้ว",saved:"บันทึก",savefail:"บันทึกไม่สำเร็จ",cancelitem:"ยกเลิก",adjusthint:"พิมพ์ -5 ได้ หรือใส่ 5 แล้วกด “− ลดจำนวน”",minusqty:"− ลดจำนวน",zeroqty:"ยืนยัน 0",zeroconfirm:"ยืนยันว่าจุดนี้ตรวจแล้วและไม่มีสินค้า (0 ชิ้น)?",negfail:"ยอดรวมหลังปรับห้ามติดลบ",searchhint:"พิมพ์บางส่วนของรหัสหรือชื่อสินค้า แล้วเลือกจากรายการ",searchinglist:"กำลังค้นหา...",noresult:"ไม่พบรายการที่ตรง",systemstock:"Stock ระบบ",recheck:"📋 รายการรีเช็ค",rechecktitle:"รายการรีเช็ค",recheckclose:"กลับหน้าตรวจนับ",recheckhint:"แสดงรายการที่ยังไม่ถูกนับในจุดนี้",allcat:"ทุกหมวดสินค้า",rechecksearch:"ค้นหารหัส / ชื่อสินค้า",remaining:"รายการที่ยังไม่ถูกนับ"},
+zh:{top:"📦 库存盘点",login:"开始盘点",worker:"盘点人员姓名",start:"开始盘点",change:"更换",scan:"扫描",manual:"手动输入",manualph:"输入条码 / 商品编码",ok:"确认",qty:"总件数",boxes:"箱数",perbox:"每箱件数",badperbox:"请输入整数的每箱件数和箱数，以计算总件数",boxmismatch:"总件数必须等于箱数乘以每箱件数",received:"入库日期",receivedday:"日",receivedmonth:"月",badboxes:"请输入大于或等于 0 的整数箱数",baddate:"请输入正确的入库日和月，或将两项留空",latest:"最近记录",undo:"↶ 撤销",camera:"📷 相机",gun:"▥ 扫码枪",opening:"正在打开相机…",aim:"请将条码对准扫描框",camfail:"无法打开相机 • 请手动输入",camask:"正在请求相机权限…",camdenied:"相机权限未开启 • 请检查 Safari 相机权限",searching:"正在查找…",notfound:"未找到商品",notfoundclose:"关闭 / 重新扫描",found:"已找到商品 • 请输入数量",searchfail:"查找失败",needname:"请先输入盘点人员姓名",areatitle:"选择盘点区域",needarea:"请先选择盘点区域",nolink:"此链接尚未绑定盘点任务",noround:"未找到盘点任务",closed:"已关闭",saved:"已保存",savefail:"保存失败",cancelitem:"取消",adjusthint:"可直接输入 -5，或输入 5 后点击“− 减少数量”",minusqty:"− 减少数量",zeroqty:"确认 0",zeroconfirm:"确认当前区域已检查且库存为 0？",negfail:"调整后的总数不能小于 0",searchhint:"输入部分商品编码或名称，然后从列表中选择",searchinglist:"正在搜索...",noresult:"没有匹配商品",systemstock:"系统库存",recheck:"📋 复查列表",rechecktitle:"复查列表",recheckclose:"返回盘点",recheckhint:"显示当前区域尚未盘点的商品",allcat:"全部分类",rechecksearch:"搜索编码 / 商品名称",remaining:"尚未盘点"}
 };
 function t(k){return TX[lang][k]||k}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]})}
@@ -65,7 +68,7 @@ function applyLang(){
   $("topTitle").innerHTML=t("top");$("loginTitle").innerHTML=t("login");$("worker").placeholder=t("worker");$("areaLabel").innerHTML=t("areatitle");
   $("start").innerHTML=t("start");$("change").innerHTML=t("change");$("scanBtn").innerHTML=t("scan");
   $("manualBtn").innerHTML=t("manual");$("code").placeholder=t("manualph");$("manualGo").innerHTML=t("ok");
-  $("boxLabel").textContent=t("boxes");$("pieceLabel").textContent=t("qty");$("receivedLabel").textContent=t("received");$("receivedDayLabel").textContent=t("receivedday");$("receivedMonthLabel").textContent=t("receivedmonth");$("adjustHint").innerHTML=t("adjusthint");$("minusQty").innerHTML=t("minusqty");$("zeroQty").innerHTML=t("zeroqty");$("save").innerHTML=t("ok");$("cancelItem").innerHTML=t("cancelitem");$("notFoundTitle").innerHTML=t("notfound");$("notFoundClose").innerHTML=t("notfoundclose");$("latestLabel").innerHTML=t("latest");$("undo").innerHTML=t("undo");
+  $("boxLabel").textContent=t("boxes");$("perBoxLabel").textContent=t("perbox");$("pieceLabel").textContent=t("qty");$("receivedLabel").textContent=t("received");$("receivedDayLabel").textContent=t("receivedday");$("receivedMonthLabel").textContent=t("receivedmonth");$("adjustHint").innerHTML=t("adjusthint");$("minusQty").innerHTML=t("minusqty");$("zeroQty").innerHTML=t("zeroqty");$("save").innerHTML=t("ok");$("cancelItem").innerHTML=t("cancelitem");$("notFoundTitle").innerHTML=t("notfound");$("notFoundClose").innerHTML=t("notfoundclose");$("latestLabel").innerHTML=t("latest");$("undo").innerHTML=t("undo");
   $("cameraMode").innerHTML=t("camera");$("gunMode").innerHTML=t("gun");$("recheckMode").innerHTML=t("recheck");$("recheckTitle").innerHTML=t("rechecktitle");$("recheckClose").innerHTML=t("recheckclose");$("recheckHint").innerHTML=t("recheckhint");$("recheckSearch").placeholder=t("rechecksearch");if($("recheckCategory").options.length)$("recheckCategory").options[0].text=t("allcat");
   $("thBtn").className=lang==="th"?"on":"";$("zhBtn").className=lang==="zh"?"on":"";
 }
@@ -198,7 +201,9 @@ function setMode(m){
 }
 function resetCountFields(){
   $("boxCount").value="";
+  $("qtyPerBox").value="";
   $("qty").value="";
+  $("qty").readOnly=false;
   $("receivedDay").value="";
   $("receivedMonth").value="";
 }
@@ -245,28 +250,49 @@ function lookup(code,previousCount){
     resetCountFields();
     if(previousCount){
       $("boxCount").value=previousCount.boxes??"";
+      $("qtyPerBox").value=previousCount.qtyPerBox??"";
       $("qty").value=previousCount.qty;
       $("receivedDay").value=previousCount.receivedDay??"";
       $("receivedMonth").value=previousCount.receivedMonth??"";
+      updateBoxTotal();
     }
     $("productBox").className="productbox";document.querySelector(".workarea").className="workarea item-open";$("camlabel").innerHTML=t("found");setTimeout(function(){$(previousCount?"qty":"boxCount").focus()},30);
   },function(){busy=false;$("camlabel").innerHTML=t("searchfail");if(mode==="gun")$("code").focus()});
 }
 var saving=false;
+function updateBoxTotal(){
+  var boxInput=$("boxCount"),perBoxInput=$("qtyPerBox"),totalInput=$("qty");
+  if(perBoxInput.value===""){
+    if(totalInput.readOnly)totalInput.value="";
+    totalInput.readOnly=false;
+    return;
+  }
+  totalInput.readOnly=true;
+  var product=Number(boxInput.value)*Number(perBoxInput.value);
+  var valid=boxInput.value!==""&&boxInput.validity.valid&&perBoxInput.validity.valid&&Number.isSafeInteger(product);
+  totalInput.value=valid?String(totalInput.value.startsWith("-")?-product:product):"";
+}
 function saveZero(){
   if(!selected||saving)return;
   if(confirm(t("zeroconfirm"))) saveCount(0);
 }
 function save(){
   var qty=Number($("qty").value);
-  if(!Number.isFinite(qty)||qty===0){$("qty").focus();return}
+  if(!Number.isFinite(qty)||qty===0){$("qty").readOnly?$("qtyPerBox").focus():$("qty").focus();return}
   saveCount(qty);
 }
 function saveCount(qty){
   if(!selected||saving)return;
-  var boxInput=$("boxCount"),dayInput=$("receivedDay"),monthInput=$("receivedMonth");
+  var boxInput=$("boxCount"),perBoxInput=$("qtyPerBox"),dayInput=$("receivedDay"),monthInput=$("receivedMonth");
   if(!boxInput.validity.valid){alert(t("badboxes"));boxInput.focus();return}
   var boxes=boxInput.value===""?null:Number(boxInput.value);
+  var qtyPerBox=perBoxInput.value===""?null:Number(perBoxInput.value);
+  if(!perBoxInput.validity.valid||(qtyPerBox!==null&&(boxes===null||!Number.isSafeInteger(boxes*qtyPerBox)))){
+    alert(t("badperbox"));(boxes===null?boxInput:perBoxInput).focus();return;
+  }
+  if(qtyPerBox!==null&&Math.abs(qty)!==boxes*qtyPerBox){
+    alert(t("boxmismatch"));perBoxInput.focus();return;
+  }
   var receivedDay=dayInput.value===""?null:Number(dayInput.value);
   var receivedMonth=monthInput.value===""?null:Number(monthInput.value);
   var daysInMonth=[31,29,31,30,31,30,31,31,30,31,30,31];
@@ -284,14 +310,14 @@ function saveCount(qty){
     saving=false;
     ["save","zeroQty","cancelItem","minusQty"].forEach(function(id){$(id).disabled=false});
   }
-  rpc("sc_branch2_count_with_receiving_day_month",{
+  rpc("sc_branch2_count_with_box_quantity",{
     p_token:token,p_code:item.code,p_operator:operator,p_area:$("area").value,
-    p_qty:qty,p_box_count:boxes,p_received_day:receivedDay,p_received_month:receivedMonth
+    p_qty:qty,p_box_count:boxes,p_qty_per_box:qtyPerBox,p_received_day:receivedDay,p_received_month:receivedMonth
   },function(x){
     finish();
     if(!x.found){busy=false;alert(t("notfound"));return}
     lastEvent=x.event_id;
-    lastSaved={code:x.code,qty:qty,boxes:boxes,receivedDay:receivedDay,receivedMonth:receivedMonth};
+    lastSaved={code:x.code,qty:qty,boxes:boxes,qtyPerBox:qtyPerBox,receivedDay:receivedDay,receivedMonth:receivedMonth};
     $("latest").innerHTML="<b>"+esc(x.code)+"</b> "+sign+qty+" → "+x.counted_total;
     $("camlabel").innerHTML="✓ "+t("saved")+" "+sign+qty;
     $("productBox").className="productbox hide";
@@ -326,8 +352,13 @@ $("scanBtn").onclick=function(){if(selected)resumeScan();else{busy=false;$("caml
 $("manualBtn").onclick=function(){var b=$("manualBox");b.className=b.className.indexOf("hide")>=0?"manual":"manual hide";if(b.className.indexOf("hide")<0)$("code").focus()};
 $("manualGo").onclick=function(){var v=$("code").value.replace(/^\s+|\s+$/g,"");hideSuggest();$("code").value="";if(mode!=="gun")$("manualBox").className="manual hide";busy=false;lookup(v)};
 $("code").oninput=smartSearch;$("code").onkeydown=function(e){e=e||window.event;if((e.key&&e.key==="Enter")||e.keyCode===13){if(e.preventDefault)e.preventDefault();$("manualGo").click();return false}};
+$("boxCount").oninput=updateBoxTotal;
+$("qtyPerBox").oninput=updateBoxTotal;
 $("boxCount").onkeydown=function(event){
-  if(event.key==="Enter"){event.preventDefault();$("qty").focus()}
+  if(event.key==="Enter"){event.preventDefault();$("qtyPerBox").focus()}
+};
+$("qtyPerBox").onkeydown=function(event){
+  if(event.key==="Enter"){event.preventDefault();$("qty").readOnly?$("receivedDay").focus():$("qty").focus()}
 };
 $("zeroQty").onclick=saveZero;$("qty").onkeydown=function(e){e=e||window.event;if((e.key&&e.key==="Enter")||e.keyCode===13){if(e.preventDefault)e.preventDefault();save();return false}};$("minusQty").onclick=function(){var v=$("qty").value;if(v===""){$("qty").value="-";$("qty").focus();return}var n=Number(v);if(isNaN(n)){$("qty").focus();return}$("qty").value=String(n>0?-n:n);$("qty").focus()};
 $("notFoundClose").onclick=function(){
