@@ -20,7 +20,21 @@
 <div class="card"><div class="row"><div class="grow"><b id="operatorLogTitle">Log ผู้นับสต็อก</b><div id="operatorLogHint" class="muted">ประวัติการเพิ่ม/ลดจำนวนล่าสุดของพนักงาน</div></div><select id="operatorLogOperator"><option value="">ผู้ตรวจนับทั้งหมด</option></select><input id="operatorLogSearch" placeholder="ค้นหารหัส / ชื่อสินค้า"><button id="operatorLogExport" class="secondary">Export Log</button></div><div class="tablewrap" style="max-height:320px"><table><thead><tr id="operatorLogHead"><th>เวลา</th><th>ผู้ตรวจนับ</th><th>รหัส</th><th>สินค้า</th><th>จำนวนกล่อง</th><th>จำนวนต่อกล่อง</th><th>จำนวนรวม</th><th>วันที่ของเข้า</th><th>พื้นที่</th><th>สถานะ</th></tr></thead><tbody id="operatorLog"></tbody></table></div></div></section>
 <section id="itemsTab" class="hide"><div class="card"><div class="row"><b id="itemsTitle" class="grow">รายการสินค้ากลาง</b><select id="categoryFilter"><option value="">ทุกหมวดสินค้า</option></select><input id="search" placeholder="ค้นหารหัส / ชื่อสินค้า"></div><div class="filters" style="margin:8px 0"><button data-f="all" class="active">ทั้งหมด</button><button data-f="counted" class="secondary">นับแล้ว</button><button data-f="uncounted" class="secondary">ไม่ถูกนับ</button><button data-f="zero" class="secondary">Stock 0</button><button data-f="match" class="secondary">ตรง</button><button data-f="short" class="secondary">ขาด</button><button data-f="over" class="secondary">เกิน</button></div><div class="row" style="margin:0 0 8px 0;align-items:center"><span id="areaMissingLabel" class="muted" style="font-size:13px;font-weight:700">ยังไม่ถูกนับตามจุด</span><select id="areaMissingFilter"><option value="">ทุกจุดนับ</option></select><span id="areaMissingCount" class="muted" style="font-size:12px"></span></div><div class="tablewrap"><table><thead><tr id="itemsHead"><th>รหัส</th><th>สินค้า</th><th>Stock ระบบ</th><th>นับรวม</th><th>ผลต่าง</th><th>สถานะ</th></tr></thead><tbody id="tbody"></tbody></table></div></div></section>
 <section id="settingsTab" class="hide"><div class="settingsgrid"><div><div class="card newJob"><h3 id="createTitle">① เริ่มงานใหม่ — สร้างรอบตรวจนับ</h3><input id="sessionName" placeholder="ชื่อรอบ" style="width:100%"><div class="row" style="margin-top:7px"><input id="branch" class="grow" placeholder="สาขา"><input id="date" type="date"></div><button id="createBtn" style="margin-top:7px">สร้างรอบใหม่</button></div>
-<div class="card newJob"><h3 id="importTitle">② เริ่มงานใหม่ — Import ข้อมูลสินค้า</h3><input id="file" type="file" accept=".xlsx,.xls" style="width:100%"><div id="mapping" class="hide"><div class="row" style="margin-top:9px;align-items:flex-end"><label class="grow" style="min-width:180px"><span id="codeColLabel" class="muted" style="display:block;margin-bottom:5px;font-size:13px">รหัสสินค้า / Barcode</span><select id="codeCol" style="width:100%"></select></label><label class="grow" style="min-width:180px"><span id="nameColLabel" class="muted" style="display:block;margin-bottom:5px;font-size:13px">ชื่อสินค้า</span><select id="nameCol" style="width:100%"></select></label><label class="grow" style="min-width:180px"><span id="qtyColLabel" class="muted" style="display:block;margin-bottom:5px;font-size:13px">จำนวน Stock ระบบ</span><select id="qtyCol" style="width:100%"></select></label></div><div id="mappingHint" class="muted" style="font-size:12px;margin-top:7px">เลือกคอลัมน์จากไฟล์ Excel ให้ตรงกับข้อมูลแต่ละประเภท</div><button id="importBtn" style="margin-top:7px">นำเข้าข้อมูล</button></div><div id="importMsg" class="muted"></div></div><div class="card editJob"><h3 id="areasTitle">ตั้งค่ารอบที่เลือก — พื้นที่ตรวจนับ</h3><input id="areas" value="หน้าร้าน, สต็อก" style="width:100%"><button id="saveAreas" style="margin-top:7px">บันทึกพื้นที่</button></div><div class="card editJob"><h3 id="workerViewTitle">ตั้งค่ารอบที่เลือก — การแสดง Stock ระบบให้พนักงาน</h3><div class="row" style="align-items:center"><label style="display:flex;gap:8px;align-items:center"><input id="showSystemStock" type="checkbox"><span id="showSystemStockLabel">ให้ผู้ตรวจนับเห็น Stock ระบบ</span></label></div><div id="workerViewHint" class="muted" style="font-size:12px;margin-top:6px">ตั้งค่าเฉพาะรอบงานที่เลือก</div></div><div class="card"><h3 id="apiTitle">API Integration</h3><input id="apiUrl" placeholder="API Endpoint URL" style="width:100%"><input id="apiToken" type="password" placeholder="API Token / Bearer" style="width:100%;margin-top:7px"><select id="apiMode" style="width:100%;margin-top:7px"><option value="pull">Pull Stock เข้า</option><option value="push">Push ผลตรวจนับออก</option><option value="both">Pull + Push</option></select><div class="row" style="margin-top:7px"><button id="apiTest" class="secondary">ทดสอบ API</button><button id="apiSave">บันทึก</button></div><div id="apiStatus" class="muted" style="margin-top:7px">ยังไม่ได้ตั้งค่า</div></div></div>
+<div class="card newJob"><h3 id="importTitle">② เริ่มงานใหม่ — Import ข้อมูลสินค้า</h3><input id="file" type="file" accept=".xlsx,.xls" style="width:100%"><div id="mapping" class="hide"><div class="row" style="margin-top:9px;align-items:flex-end"><label class="grow" style="min-width:180px"><span id="codeColLabel" class="muted" style="display:block;margin-bottom:5px;font-size:13px">รหัสสินค้า / Barcode</span><select id="codeCol" style="width:100%"></select></label><label class="grow" style="min-width:180px"><span id="nameColLabel" class="muted" style="display:block;margin-bottom:5px;font-size:13px">ชื่อสินค้า</span><select id="nameCol" style="width:100%"></select></label><label class="grow" style="min-width:180px"><span id="qtyColLabel" class="muted" style="display:block;margin-bottom:5px;font-size:13px">จำนวน Stock ระบบ</span><select id="qtyCol" style="width:100%"></select></label></div><div id="mappingHint" class="muted" style="font-size:12px;margin-top:7px">เลือกคอลัมน์จากไฟล์ Excel ให้ตรงกับข้อมูลแต่ละประเภท</div><button id="importBtn" style="margin-top:7px">นำเข้าข้อมูล</button></div><div id="importMsg" class="muted"></div></div>
+<div class="card editJob">
+  <h3 id="stockFileTitle">อัปเดตสต็อกตั้งต้นจากไฟล์</h3>
+  <p id="stockFileRound"><b>เลือกรอบที่เปิดอยู่</b></p>
+  <p id="stockFileHint" class="muted">ใช้ไฟล์ Excel ที่มีรหัสสินค้าและยอดตั้งต้นใหม่ ระบบจะเก็บยอดนับจริงและประวัติไว้</p>
+  <input id="stockFile" type="file" accept=".xlsx,.xls" aria-labelledby="stockFileTitle" style="width:100%" disabled>
+  <div id="stockFileMapping" class="hide">
+    <div class="row" style="margin:9px 0">
+      <label class="grow"><span id="stockFileCodeLabel">รหัสสินค้า / Barcode</span><select id="stockFileCode" style="display:block;width:100%"></select></label>
+      <label class="grow"><span id="stockFileQtyLabel">ยอดสต็อกตั้งต้นใหม่</span><select id="stockFileQty" style="display:block;width:100%"></select></label>
+    </div>
+    <button id="stockFileApply" type="button" disabled>อัปเดตยอดตั้งต้น</button>
+  </div>
+  <p id="stockFileMessage" class="muted" role="status" style="margin-bottom:0"></p>
+</div><div class="card editJob"><h3 id="areasTitle">ตั้งค่ารอบที่เลือก — พื้นที่ตรวจนับ</h3><input id="areas" value="หน้าร้าน, สต็อก" style="width:100%"><button id="saveAreas" style="margin-top:7px">บันทึกพื้นที่</button></div><div class="card editJob"><h3 id="workerViewTitle">ตั้งค่ารอบที่เลือก — การแสดง Stock ระบบให้พนักงาน</h3><div class="row" style="align-items:center"><label style="display:flex;gap:8px;align-items:center"><input id="showSystemStock" type="checkbox"><span id="showSystemStockLabel">ให้ผู้ตรวจนับเห็น Stock ระบบ</span></label></div><div id="workerViewHint" class="muted" style="font-size:12px;margin-top:6px">ตั้งค่าเฉพาะรอบงานที่เลือก</div></div><div class="card"><h3 id="apiTitle">API Integration</h3><input id="apiUrl" placeholder="API Endpoint URL" style="width:100%"><input id="apiToken" type="password" placeholder="API Token / Bearer" style="width:100%;margin-top:7px"><select id="apiMode" style="width:100%;margin-top:7px"><option value="pull">Pull Stock เข้า</option><option value="push">Push ผลตรวจนับออก</option><option value="both">Pull + Push</option></select><div class="row" style="margin-top:7px"><button id="apiTest" class="secondary">ทดสอบ API</button><button id="apiSave">บันทึก</button></div><div id="apiStatus" class="muted" style="margin-top:7px">ยังไม่ได้ตั้งค่า</div></div></div>
 <div><div class="card editJob"><h3 id="counterAccessTitle">รอบที่เลือก — การเข้าหน้าพนักงาน</h3><div id="qrStatus" class="muted" style="text-align:center">QR/URL ผูกกับรอบที่เลือก</div><div id="qr" class="qr"></div><input id="counterUrl" readonly style="width:100%"><div class="row" style="margin-top:7px"><button id="openCounter" class="grow">เปิดหน้าพนักงาน</button><button id="copyUrl" class="secondary">คัดลอกลิงก์</button></div></div><div class="card"><h3 id="selectSessionTitle">เลือกรอบ</h3><select id="sessionSelect" style="width:100%"></select><div id="sessionHistory" style="margin-top:8px;display:grid;gap:6px"></div><div class="row" style="margin-top:8px"><button id="archiveSession" class="secondary">เก็บรอบที่เลือก</button><button id="toggleArchived" class="secondary">ดูรอบที่เก็บไว้</button><button id="removeSession" class="danger">ลบรอบทดลอง</button></div></div></div></div></section></main>
 </div>
 <script>
@@ -41,6 +55,7 @@ function applyLang(){
   if(snap)buildCountHeads();
   $('createTitle').textContent=a.create;$('sessionName').placeholder=a.sessionName;$('branch').placeholder=a.branch;$('createBtn').textContent=a.createBtn;
   $('importTitle').textContent=a.import;$('importBtn').textContent=a.importBtn;$('codeColLabel').textContent=a.codeColLabel;$('nameColLabel').textContent=a.nameColLabel;$('qtyColLabel').textContent=a.qtyColLabel;$('mappingHint').textContent=a.mappingHint;
+  applyStockFileLanguage();
   $('areasTitle').textContent=a.areas;$('saveAreas').textContent=a.saveAreas;$('workerViewTitle').textContent=a.workerViewTitle;$('showSystemStockLabel').textContent=a.showSystemStock;$('workerViewHint').textContent=a.workerViewHint;
   $('counterAccessTitle').textContent=a.counterAccess;$('openCounter').textContent=a.openCounter;$('copyUrl').textContent=a.copy;$('selectSessionTitle').textContent=a.selectSession;$('apiTitle').textContent=a.apiTitle;$('apiUrl').placeholder=a.apiUrl;$('apiToken').placeholder=a.apiToken;$('apiTest').textContent=a.apiTest;$('apiSave').textContent=a.apiSave;if(!$('apiStatus').dataset.state)$('apiStatus').textContent=a.apiEmpty;
   if(!$('qr').children.length)$('qrStatus').textContent=a.qrInit;
@@ -51,9 +66,20 @@ function setLang(x){lang=x;localStorage.setItem('sc_branch2_admin_lang',x);apply
 const SBURL="https://dxlngxkuggbgdzmithzx.supabase.co",API=SBURL+"/rest/v1/rpc/",KEY="sb_publishable_sqAwuko-g-Kgzp51YyMT3g_gIAwtEan";let PIN="",sessions=[],sid=null,snap=null,filter='all',excelRows=[],headers=[],refreshTimer=null,areasDirty=false,showArchived=false,operatorLogRows=[],operatorLogTimer=null;const $=x=>document.getElementById(x);
 async function rpc(fn,body){let r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}function status(x){if(+x.event_count===0&&+x.system_qty===0)return'zero';if(+x.event_count===0)return'uncounted';if(+x.counted===+x.system_qty)return'match';return +x.counted<+x.system_qty?'short':'over'}
-async function loadSessions(){sessions=await rpc('sc_branch2_admin_sessions',{p_pin:PIN});let visible=sessions.filter(s=>showArchived?!!s.archived_at:!s.archived_at);$('sessionSelect').innerHTML=visible.map(s=>'<option value="'+s.id+'">'+esc(s.count_date)+' • '+esc(s.name)+' • '+esc(s.branch)+' • '+(s.archived_at?(lang==='zh'?'已归档':'เก็บแล้ว'):(s.status==='closed'?(lang==='zh'?'已关闭':'ปิดแล้ว'):(lang==='zh'?'进行中':'กำลังเปิด')))+'</option>').join('');if((!sid||!visible.some(s=>s.id===sid))&&visible.length)sid=visible[0].id;if(!visible.length){sid=null;snap=null}else $('sessionSelect').value=sid;renderSessionHistory();if(sid)await loadSnap();updateQR()}
+async function loadSessions(){sessions=await rpc('sc_branch2_admin_sessions',{p_pin:PIN});let visible=sessions.filter(s=>showArchived?!!s.archived_at:!s.archived_at);$('sessionSelect').innerHTML=visible.map(s=>'<option value="'+s.id+'">'+esc(s.count_date)+' • '+esc(s.name)+' • '+esc(s.branch)+' • '+(s.archived_at?(lang==='zh'?'已归档':'เก็บแล้ว'):(s.status==='closed'?(lang==='zh'?'已关闭':'ปิดแล้ว'):(lang==='zh'?'进行中':'กำลังเปิด')))+'</option>').join('');if((!sid||!visible.some(s=>s.id===sid))&&visible.length)sid=visible[0].id;if(!visible.length){sid=null;snap=null}else $('sessionSelect').value=sid;renderSessionHistory();await loadSnap();updateQR()}
 function renderSessionHistory(){let box=$('sessionHistory');if(!box)return;box.innerHTML=sessions.filter(s=>showArchived?!!s.archived_at:!s.archived_at).map(s=>'<button type="button" data-session="'+s.id+'" class="'+(s.id===sid?'active':'secondary')+'" style="text-align:left">'+esc(s.count_date)+' • '+esc(s.name)+' • '+esc(s.branch)+' • '+(s.status==='closed'?(lang==='zh'?'已关闭':'ปิดแล้ว'):(lang==='zh'?'进行中':'กำลังเปิด'))+'</button>').join('');box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{sid=b.dataset.session;areasDirty=false;$('sessionSelect').value=sid;renderSessionHistory();await loadSnap();updateQR()})}
-async function loadSnap(){if(!sid)return;try{snap=await rpc('sc_branch2_admin_snapshot',{p_pin:PIN,p_session:sid});render()}catch(e){console.error(e)}}
+async function loadSnap(){
+  const roundId=sid;
+  refreshStockFileRound();
+  if(!roundId)return;
+  try{
+    const next=await rpc('sc_branch2_admin_snapshot',{p_pin:PIN,p_session:roundId});
+    if(sid!==roundId)return;
+    snap=next;
+    refreshStockFileRound();
+    render();
+  }catch(e){console.error(e)}
+}
 function render(){if(!snap)return;$('reportBtn').disabled=snap.session.status!=='closed';$('reportBtn').title=snap.session.status==='closed'?(lang==='zh'?'打开最终报告':'เปิดรายงานสรุป'):(lang==='zh'?'关闭盘点后才能生成报告':'ปิดรอบตรวจนับก่อน จึงจะออกรายงานได้');let it=snap.items||[],eligible=it.filter(x=>+x.system_qty>0),zeroSkip=it.filter(x=>+x.system_qty===0&&+x.event_count===0),c=eligible.filter(x=>+x.event_count>0),allCounted=it.filter(x=>+x.event_count>0),p=eligible.length?c.length*100/eligible.length:100;$('title').textContent=snap.session.name+' • '+snap.session.branch;$('updated').textContent=new Date().toLocaleTimeString(lang==='zh'?'zh-CN':'th-TH');$('total').textContent=it.length;$('zeroSkip').textContent=zeroSkip.length;$('counted').textContent=c.length;$('uncounted').textContent=eligible.length-c.length;$('match').textContent=allCounted.filter(x=>+x.counted===+x.system_qty).length;$('short').textContent=allCounted.filter(x=>+x.counted<+x.system_qty).length;$('over').textContent=allCounted.filter(x=>+x.counted>+x.system_qty).length;$('pct').textContent=p.toFixed(1)+'%';$('bar').style.width=p+'%';$('progressText').textContent=c.length+' / '+eligible.length+' '+L[lang].progressSuffix;$('workers').innerHTML=(snap.workers||[]).map(w=>'<div class="worker"><span class="dot"></span> <b>'+esc(w.operator_name)+'</b><div>'+esc(w.area)+'</div><small>'+w.scans+' '+L[lang].times+'</small></div>').join('');buildCountHeads();renderCategoryFilter();renderAreaMissingFilter();renderFeed();renderItems();renderOperatorLog();if(!areasDirty)$('areas').value=(snap.areas||[]).join(', ');$('showSystemStock').checked=!!snap.session.show_system_stock}
 function buildCountHeads(){
   var areas=(snap&&snap.areas)||[],a=L[lang];
@@ -131,6 +157,153 @@ pick('nameCol',['ชื่อสินค้า','product name','สินค้
 pick('qtyCol',['จำนวนสต็อก','stock qty','system qty','qty','quantity','库存']);
 $('mapping').classList.remove('hide')};
 $('importBtn').onclick=async()=>{if($('codeCol').value===$('nameCol').value||$('codeCol').value===$('qtyCol').value||$('nameCol').value===$('qtyCol').value){alert(lang==='zh'?'三个字段必须选择不同的 Excel 列':'ทั้ง 3 ช่องต้องเลือกคนละคอลัมน์จาก Excel');return}let items=excelRows.map(r=>({code:String(r[$('codeCol').value]??'').trim(),product_name:String(r[$('nameCol').value]??''),system_qty:Number(r[$('qtyCol').value])||0,source_data:r})).filter(x=>x.code);for(let i=0;i<items.length;i+=300)await rpc('sc_branch2_import_items',{p_pin:PIN,p_session:sid,p_items:items.slice(i,i+300)});await loadSnap();alert(L[lang].importDone)};
+const stockFileLabels={
+  th:{
+    title:'อัปเดตสต็อกตั้งต้นจากไฟล์',
+    hint:'ใช้รหัสสินค้าจับคู่กับรอบที่เลือก ช่องยอดว่างจะข้าม ถ้าต้องการตั้งยอดเป็นศูนย์ ให้ใส่ 0',
+    code:'รหัสสินค้า / Barcode', qty:'ยอดสต็อกตั้งต้นใหม่', apply:'อัปเดตยอดตั้งต้น',
+    noRound:'เลือกรอบที่เปิดอยู่', choose:'เลือกคอลัมน์', closed:'รอบนี้ปิดแล้ว',
+    empty:'ไฟล์นี้ไม่มีข้อมูลให้ใช้', badFile:'อ่านไฟล์ไม่ได้ กรุณาเลือกไฟล์ Excel ใหม่',
+    columns:'เลือกคอลัมน์รหัสและยอดตั้งต้นคนละคอลัมน์', row:'กรุณาตรวจรหัสสินค้าและยอดตั้งต้นที่แถว',
+    duplicates:'พบรหัสสินค้าซ้ำที่แถว', staged:'รายการจากไฟล์', skipped:'ข้ามช่องยอดว่าง',
+    confirm:'อัปเดตยอดสต็อกตั้งต้นของรอบ', working:'กำลังอัปเดต…',
+    updated:'อัปเดตแล้ว', same:'ยอดเท่าเดิม', missing:'ไม่พบรหัสในรอบ',
+    failed:'อัปเดตไม่ได้ กรุณาตรวจสอบรอบและลองใหม่'
+  },
+  zh:{
+    title:'用 Excel 更新系统库存',
+    hint:'按商品编码匹配所选盘点任务。空白数量将跳过，如需清零请输入 0。',
+    code:'商品编码 / 条码', qty:'新系统库存', apply:'更新系统库存',
+    noRound:'请选择进行中的盘点任务', choose:'选择列', closed:'此盘点任务已关闭',
+    empty:'此文件没有可用数据', badFile:'无法读取，请重新选择 Excel 文件',
+    columns:'请选择不同的编码列和库存列', row:'请检查商品编码和数量，行号',
+    duplicates:'发现重复的商品编码，行号', staged:'文件记录', skipped:'已跳过空白数量',
+    confirm:'更新此盘点任务的系统库存', working:'正在更新…',
+    updated:'已更新', same:'库存未变化', missing:'盘点任务中未找到的编码',
+    failed:'无法更新，请检查盘点任务并重试'
+  }
+};
+let stockSheet=null,stockSheetRows=[],stockRange=null,stockPayload=[],stockUpdating=false;
+const stockFileText=()=>stockFileLabels[lang];
+function selectedStockRound(){
+  const round=sessions.find(item=>item.id===sid);
+  return round&&snap?.session?.id===round.id?snap.session:round;
+}
+function refreshStockFileRound(){
+  const round=selectedStockRound(), labels=stockFileText();
+  $('stockFileRound').textContent=round
+    ? [round.count_date,round.name,round.branch,round.status==='open'?'':labels.closed].filter(Boolean).join(' • ')
+    : labels.noRound;
+  $('stockFile').disabled=stockUpdating||round?.status!=='open';
+  $('stockFileApply').disabled=$('stockFile').disabled||!stockPayload.length;
+  $('stockFileCode').disabled=stockUpdating;
+  $('stockFileQty').disabled=stockUpdating;
+}
+function applyStockFileLanguage(){
+  const labels=stockFileText();
+  $('stockFileTitle').textContent=labels.title;
+  $('stockFileHint').textContent=labels.hint;
+  $('stockFileCodeLabel').textContent=labels.code;
+  $('stockFileQtyLabel').textContent=labels.qty;
+  $('stockFileApply').textContent=labels.apply;
+  for(const id of ['stockFileCode','stockFileQty']){
+    if($(id).options.length)$(id).options[0].textContent=labels.choose;
+  }
+  refreshStockFileRound();
+}
+function previewStockFile(){
+  const labels=stockFileText(), message=$('stockFileMessage');
+  const codeCol=$('stockFileCode').value,qtyCol=$('stockFileQty').value;
+  stockPayload=[];
+  if(!stockSheet)return refreshStockFileRound();
+  if(codeCol===''||qtyCol===''||codeCol===qtyCol){
+    message.textContent=labels.columns;
+    return refreshStockFileRound();
+  }
+  const seen=new Set(), invalid=[], duplicates=[];
+  let skipped=0;
+  for(let i=1;i<stockSheetRows.length;i++){
+    const row=stockSheetRows[i];
+    const rowIndex=stockRange.s.r+i;
+    const rawCode=row[Number(codeCol)];
+    const cell=stockSheet[XLSX.utils.encode_cell({r:rowIndex,c:stockRange.s.c+Number(codeCol)})];
+    const code=String(typeof rawCode==='number'&&/^0\d+$/.test(cell?.w||'')?cell.w:rawCode??'').trim();
+    const value=String(row[Number(qtyCol)]??'').trim();
+    if(!value){if(code)skipped++;continue}
+    const standardNumber=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+    const groupedNumber=/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/;
+    const qty=standardNumber.test(value)||groupedNumber.test(value)?Number(value.replace(/,/g,'')):NaN;
+    if(!code||!Number.isFinite(qty)){invalid.push(rowIndex+1);continue}
+    if(seen.has(code)){duplicates.push(rowIndex+1);continue}
+    seen.add(code);
+    stockPayload.push({code,system_qty:qty});
+  }
+  if(invalid.length||duplicates.length){
+    stockPayload=[];
+    message.textContent=[invalid.length?labels.row+' '+invalid.slice(0,8).join(', '):'',
+      duplicates.length?labels.duplicates+' '+duplicates.slice(0,8).join(', '):''].filter(Boolean).join(' • ');
+  }else{
+    message.textContent=(stockPayload.length?labels.staged+' '+stockPayload.length:labels.empty)
+      +(skipped?' • '+labels.skipped+' '+skipped:'');
+  }
+  refreshStockFileRound();
+}
+$('stockFile').onchange=async event=>{
+  const input=event.target,file=input.files[0],labels=stockFileText(),message=$('stockFileMessage');
+  stockSheet=null;stockPayload=[];
+  $('stockFileMapping').classList.add('hide');
+  message.textContent='';
+  refreshStockFileRound();
+  if(!file)return;
+  try{
+    const contents=await file.arrayBuffer();
+    if(input.files[0]!==file)return;
+    const workbook=XLSX.read(contents,{type:'array'});
+    const sheet=workbook.Sheets[workbook.SheetNames[0]];
+    if(!sheet?.['!ref']){message.textContent=labels.empty;return}
+    const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',blankrows:true});
+    if(rows.length<2){message.textContent=labels.empty;return}
+    stockSheet=sheet;stockSheetRows=rows;stockRange=XLSX.utils.decode_range(sheet['!ref']);
+    const headers=rows[0].map(cell=>String(cell??'').trim());
+    const options='<option value="">'+esc(labels.choose)+'</option>'+headers.map((name,i)=>name
+      ? '<option value="'+i+'">'+esc(name)+'</option>' : '').join('');
+    $('stockFileCode').innerHTML=options;
+    $('stockFileQty').innerHTML=options;
+    const codeIndex=headers.findIndex(name=>/^(sku|barcode|product code|item code|商品编码|条码)$|รหัสสินค้า/i.test(name));
+    const qtyIndex=headers.findIndex(name=>/^(qty|quantity|stock|system qty|stock qty|系统库存|库存数量)$|จำนวน(?:สต็อก| stock ระบบ)|ยอดสต็อก/i.test(name));
+    $('stockFileCode').value=codeIndex<0?'':String(codeIndex);
+    $('stockFileQty').value=qtyIndex<0?'':String(qtyIndex);
+    $('stockFileMapping').classList.remove('hide');
+    previewStockFile();
+  }catch(e){message.textContent=labels.badFile}
+};
+$('stockFileCode').onchange=previewStockFile;
+$('stockFileQty').onchange=previewStockFile;
+$('stockFileApply').onclick=async()=>{
+  const round=selectedStockRound(),labels=stockFileText(),message=$('stockFileMessage');
+  if(round?.status!=='open'||stockUpdating||!stockPayload.length)return;
+  const items=stockPayload;
+  if(!confirm(labels.confirm+' “'+round.name+'”\n'+labels.staged+' '+items.length))return;
+  stockUpdating=true;
+  refreshStockFileRound();
+  message.textContent=labels.working;
+  try{
+    const result=await rpc('sc_branch2_update_stock_from_file',{p_pin:PIN,p_session:round.id,p_items:items});
+    const missing=result.missing_examples.length?' ('+result.missing_examples.join(', ')+')':'';
+    message.textContent=round.name+' • '+labels.updated+' '+result.updated+' • '+labels.same+' '+result.unchanged
+      +' • '+labels.missing+' '+result.missing+missing;
+    stockSheet=null;stockPayload=[];
+    $('stockFile').value='';
+    $('stockFileMapping').classList.add('hide');
+    if(sid===round.id)await loadSnap();
+  }catch(error){
+    message.textContent=String(error.message).includes('SESSION_NOT_OPEN')?labels.closed:labels.failed;
+  }finally{
+    stockUpdating=false;
+    refreshStockFileRound();
+  }
+};
+
 $('areas').oninput=()=>{areasDirty=true};$('saveAreas').onclick=async()=>{await rpc('sc_branch2_set_areas',{p_pin:PIN,p_session:sid,p_areas:$('areas').value.split(',').map(x=>x.trim()).filter(Boolean)});areasDirty=false;await loadSnap()};$('showSystemStock').onchange=async()=>{await rpc('sc_branch2_set_worker_stock_visibility',{p_pin:PIN,p_session:sid,p_show:$('showSystemStock').checked});await loadSnap()};
 function updateQR(){let s=sessions.find(x=>x.id===sid);if(!s)return;let url=location.origin+location.pathname.replace(/admin\/?$/,'')+'?s='+s.counter_token;$('counterUrl').value=url;let el=$('qr');el.innerHTML='';try{new QRCode(el,{text:url,width:184,height:184,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});$('qrStatus').textContent=L[lang].qrReady}catch(e){console.error(e);$('qrStatus').textContent=L[lang].qrFail}}
 $('openCounter').onclick=()=>{let s=sessions.find(x=>x.id===sid);if(!s)return;if(s.status==='closed'){alert(lang==='zh'?'该盘点任务已关闭，请先重新打开盘点任务':'รอบนี้ปิดแล้ว กรุณาเปิดรอบอีกครั้งก่อน');return}let u=$('counterUrl').value;if(u)window.open(u,'_blank')};$('copyUrl').onclick=()=>navigator.clipboard.writeText($('counterUrl').value);
